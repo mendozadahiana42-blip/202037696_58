@@ -1,0 +1,49 @@
+
+# ESCENARIO 1: CONTROL DE TEMPERATURA EN AUTOCLAVE
+
+sistema_activo = True
+lecturas = 0
+max_lecturas = 10
+
+while sistema_activo and lecturas < max_lecturas:
+    print(f"\n--- Lectura {lecturas + 1} de {max_lecturas} ---")
+
+    try:
+        temperatura = float(
+            input("Ingrese la temperatura del autoclave (°C): ")
+        )
+    except ValueError:
+        print("Error: ingrese un valor numerico valido.")
+        continue
+
+    if temperatura > 130:
+        print(
+            "ALERTA CRITICA: ACCIONAR LA PARADA DE "
+            "EMERGENCIA DEL EQUIPO."
+        )
+        sistema_activo = False
+
+    elif temperatura < 115:
+        print("Estado: Calentando autoclave. Temperatura baja.")
+
+    elif 115 <= temperatura <= 121:
+        print(
+            "Estado: Fase estable de esterilizacion. "
+            "Temperatura optima."
+        )
+
+    else:
+        print(
+            "Estado: Enfriamiento activo. "
+            "Temperatura alta pero segura."
+        )
+
+    lecturas += 1
+
+print("\nSISTEMA DE CONTROL DE TEMPERATURA APAGADO")
+print(
+    "Esperar que el equipo baje la temperatura para "
+    "reiniciar el sistema de control del autoclave."
+)
+print("¡Hasta luego!")
+print("\nDAHIANA AGUIRRE")
