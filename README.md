@@ -21,8 +21,9 @@ GitHub.
 
 ### Integrantes
 En este apartado se registrarán los nombres de los integrantes del grupo y sus respectivos roles.
-Dahiana aguirre mendoza =  lider 
-EIVER AUGUSTO SANABRIA CASAS = Auditor PEP 8.
+
+- Dahiana aguirre mendoza =  lider. 
+- EIVER AUGUSTO SANABRIA CASAS = Auditor PEP 8.
  
 ## V. Conclusiones
 
