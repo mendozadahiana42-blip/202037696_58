@@ -1,4 +1,5 @@
 # Escenario 5 - Gestión de Voltaje en Banco de Baterías de Nodo UNAD
+# Camilo Lozano
 chequeo_baterias = True
 voltios = 24.0
 muestra = 0
