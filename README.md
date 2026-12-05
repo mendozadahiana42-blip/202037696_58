@@ -25,6 +25,7 @@ En este apartado se registrarán los nombres de los integrantes del grupo y sus 
 - Dahiana aguirre mendoza =  lider. 
 - EIVER AUGUSTO SANABRIA CASAS = Auditor PEP 8.
 - Camilo Lozano = Revisor de Calidad
+- Naren Daryanani Chambo Guerrero = Redactor Técnico
  
 ## V. Conclusiones
 
