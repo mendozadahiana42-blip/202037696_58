@@ -35,30 +35,63 @@ def controlador_solar():
 
 
 def sensor_bme680():
-
+    """Consulta el modelo didáctico BME680 de Eiver Sanabria Casas."""
     mapa_bme680 = {
         "0x60": {
             "nombre": "Configuración de filtro",
-            "status": True
+            "status": True,
+            "calib_val": 12,
+            "limit": 100,
         },
         "0x61": {
             "nombre": "Control de gas",
-            "status": True
+            "status": True,
+            "calib_val": 55,
+            "limit": 200,
         },
         "0x62": {
             "nombre": "Datos de humedad",
-            "status": False
-        }
+            "status": False,
+            "calib_val": 88,
+            "limit": 90,
+        },
     }
 
-    consulta = input("Ingrese dirección BME680: ")
+    por_nombre = {
+        registro["nombre"].casefold(): direccion
+        for direccion, registro in mapa_bme680.items()
+    }
 
-    registro = mapa_bme680.get(consulta)
+    max_consultas = 5
 
-    if registro:
-        print(registro)
+    for intento in range(1, max_consultas + 1):
+        consulta = input(
+            f"Consulta {intento}/{max_consultas} (Enter para volver): "
+        ).strip()
+
+        if not consulta:
+            print("Consulta BME680 finalizada.")
+            break
+
+        consulta_normalizada = consulta.casefold()
+
+        if consulta_normalizada.startswith("0x"):
+            clave = consulta_normalizada
+        else:
+            clave = por_nombre.get(consulta_normalizada, "")
+
+        registro = mapa_bme680.get(clave)
+
+        if registro is None:
+            print("Registro no encontrado.")
+            continue
+
+        print(f"Dirección: {clave}")
+
+        for campo, valor in registro.items():
+            print(f" {campo}: {valor}")
     else:
-        print("Registro no encontrado")
+        print(f"Límite alcanzado: máximo {max_consultas} consultas.")
 
 
 def analizador_eastron():
