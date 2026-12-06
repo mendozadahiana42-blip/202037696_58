@@ -1,0 +1,157 @@
+# TAREA 3 - PROYECTO INTEGRADO
+# Grupo 58
+# Lenguajes Interpretados
+
+
+def controlador_solar():
+
+    solar_foto = {
+        "0x10": {
+            "hardware_source": "PV_ARRAY",
+            "max_safe_value": 150.0,
+            "system_flag": True
+        },
+        "0x11": {
+            "hardware_source": "BATTERY",
+            "max_safe_value": 60.0,
+            "system_flag": True
+        },
+        "0x15": {
+            "hardware_source": "LOAD_RELAY",
+            "max_safe_value": 20.0,
+            "system_flag": False
+        }
+    }
+
+    consulta = input("Ingrese dirección del registro: ")
+
+    registro = solar_foto.get(consulta)
+
+    if registro:
+        print("\nRegistro encontrado")
+        print(registro)
+    else:
+        print("Registro no encontrado")
+
+
+def sensor_bme680():
+
+    mapa_bme680 = {
+        "0x60": {
+            "nombre": "Configuración de filtro",
+            "status": True
+        },
+        "0x61": {
+            "nombre": "Control de gas",
+            "status": True
+        },
+        "0x62": {
+            "nombre": "Datos de humedad",
+            "status": False
+        }
+    }
+
+    consulta = input("Ingrese dirección BME680: ")
+
+    registro = mapa_bme680.get(consulta)
+
+    if registro:
+        print(registro)
+    else:
+        print("Registro no encontrado")
+
+
+def analizador_eastron():
+
+    power_sdm = {
+        "0x00": {
+            "phase": "L1",
+            "data_format": "Float32",
+            "alarm_threshold": 250
+        },
+        "0x06": {
+            "phase": "L1",
+            "data_format": "Float32",
+            "alarm_threshold": 100
+        },
+        "0x46": {
+            "phase": "System",
+            "data_format": "Float32",
+            "alarm_threshold": 52
+        }
+    }
+
+    consulta = input("Ingrese registro Eastron: ")
+
+    registro = power_sdm.get(consulta)
+
+    if registro:
+        print(registro)
+    else:
+        print("Registro no encontrado")
+
+
+def consulta_mpu():
+
+    registro_mpu = {
+        "0x3B": {
+            "register_name": "ACCEL_XOUT_H",
+            "sampling_rate": 1000
+        },
+        "0x3D": {
+            "register_name": "ACCEL_YOUT_L",
+            "sampling_rate": 1000
+        },
+        "0x6B": {
+            "register_name": "PWR_MGMT_1",
+            "sampling_rate": 100
+        }
+    }
+
+    consulta = input("Ingrese registro MPU: ")
+
+    registro = registro_mpu.get(consulta)
+
+    if registro:
+        print(registro)
+    else:
+        print("Registro no encontrado")
+
+
+def menu_principal():
+
+    while True:
+
+        print("\n" + "=" * 50)
+        print("SISTEMA INTEGRADO DE CONSULTA DE REGISTROS")
+        print("=" * 50)
+
+        print("1. Controlador Solar Fotovoltaico")
+        print("2. Sensor BME680")
+        print("3. Analizador Eastron SDM630")
+        print("4. Consulta MPU")
+        print("5. Salir")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            controlador_solar()
+
+        elif opcion == "2":
+            sensor_bme680()
+
+        elif opcion == "3":
+            analizador_eastron()
+
+        elif opcion == "4":
+            consulta_mpu()
+
+        elif opcion == "5":
+            print("Programa finalizado")
+            break
+
+        else:
+            print("Opción inválida")
+
+
+menu_principal()
