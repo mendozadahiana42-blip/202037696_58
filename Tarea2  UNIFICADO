@@ -1,25 +1,31 @@
 # PROYECTO INTEGRADO - GRUPO 58
-# Lenguajes Interpretados
+# Curso: Lenguajes Interpretados
+
+import math
 
 
 def control_autoclave():
+    """Clasifica temperaturas ingresadas para el autoclave."""
     print("\n=== CONTROL DE TEMPERATURA EN AUTOCLAVE ===")
 
     sistema_activo = True
-    lecturas = 0
-    max_lecturas = 10
+    intentos = 0
+    max_intentos = 10
 
-    while sistema_activo and lecturas < max_lecturas:
-
-        print(f"\nLectura {lecturas + 1} de {max_lecturas}")
+    while sistema_activo and intentos < max_intentos:
+        intentos += 1
+        print(f"\nIntento {intentos} de {max_intentos}")
 
         try:
             temperatura = float(
                 input("Ingrese la temperatura del autoclave (°C): ")
             )
-
         except ValueError:
             print("Error: ingrese un valor numérico válido.")
+            continue
+
+        if not math.isfinite(temperatura):
+            print("Error: la temperatura debe ser un número finito.")
             continue
 
         if temperatura > 130:
@@ -28,43 +34,35 @@ def control_autoclave():
                 "de emergencia del equipo."
             )
             sistema_activo = False
-
         elif temperatura < 115:
             print("Estado: Calentando autoclave.")
-
-        elif 115 <= temperatura <= 121:
+        elif temperatura <= 121:
             print("Estado: Esterilización óptima.")
-
         else:
             print("Estado: Enfriamiento activo.")
-
-        lecturas += 1
 
     print("\nSistema de control finalizado.")
 
 
 def sistema_bombeo():
+    """Simula el control del nivel del tanque."""
     print("\n=== SISTEMA DE BOMBEO HIDROELÉCTRICO ===")
 
     nivel = 10
     monitoreo = True
     ciclos = 0
-    limite_ciclos = 20
+    limite_ciclos = 60
 
     while monitoreo and ciclos < limite_ciclos:
-
-        if nivel == 0 or nivel == 100:
+        if nivel < 0 or nivel > 100:
             print("ERROR: Falla de lectura del sensor.")
             monitoreo = False
-
         elif nivel < 15:
             print("Control: Bomba encendida - Nivel bajo.")
             nivel += 5
-
-        elif 15 <= nivel <= 85:
+        elif nivel <= 85:
             print("Control: Operación hidráulica normal.")
             nivel += 2
-
         else:
             print("Control: Bomba apagada - Tanque lleno.")
             nivel -= 4
@@ -75,18 +73,32 @@ def sistema_bombeo():
     print(f"Ciclos ejecutados: {ciclos}")
 
 
+def leer_voltaje_inicial():
+    """Solicita un voltaje inicial numérico y finito."""
+    while True:
+        try:
+            voltaje = float(input("Ingrese el voltaje inicial (V): "))
+        except ValueError:
+            print("Error: ingrese un valor numérico válido.")
+            continue
+
+        if math.isfinite(voltaje):
+            return voltaje
+
+        print("Error: el voltaje debe ser un número finito.")
+
+
 def gestion_baterias():
+    """Simula las protecciones del banco de baterías."""
     print("\n=== GESTIÓN DE VOLTAJE EN BANCO DE BATERÍAS ===")
 
     chequeo_baterias = True
-    voltios = 24.0
+    voltios = leer_voltaje_inicial()
     muestra = 0
     max_muestras = 20
 
     while chequeo_baterias and muestra < max_muestras:
-
         muestra += 1
-
         print(f"Muestra {muestra}: {voltios:.1f} V")
 
         if voltios > 30:
@@ -95,18 +107,15 @@ def gestion_baterias():
                 "Circuito abierto."
             )
             chequeo_baterias = False
-
         elif voltios > 27.5:
             print(
                 "Protección: Banco saturado. "
                 "Disipador térmico activado."
             )
             voltios -= 1.5
-
         elif voltios >= 21:
             print("Sistema operativo en flotación segura.")
             voltios += 0.2
-
         else:
             print(
                 "Protección: Corte de carga "
@@ -119,9 +128,8 @@ def gestion_baterias():
 
 
 def menu_principal():
-
+    """Muestra las opciones del sistema integrado."""
     while True:
-
         print("\n" + "=" * 50)
         print("SISTEMA INTEGRADO DE MONITOREO INDUSTRIAL")
         print("=" * 50)
@@ -130,23 +138,20 @@ def menu_principal():
         print("3. Gestión de voltaje en baterías")
         print("4. Salir")
 
-        opcion = input("\nSeleccione una opción: ")
+        opcion = input("\nSeleccione una opción: ").strip()
 
         if opcion == "1":
             control_autoclave()
-
         elif opcion == "2":
             sistema_bombeo()
-
         elif opcion == "3":
             gestion_baterias()
-
         elif opcion == "4":
             print("Programa finalizado.")
             break
-
         else:
             print("Opción no válida.")
 
 
-menu_principal()
+if __name__ == "__main__":
+    menu_principal()
