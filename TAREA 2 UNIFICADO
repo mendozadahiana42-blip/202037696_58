@@ -1,0 +1,152 @@
+# PROYECTO INTEGRADO - GRUPO 58
+# Lenguajes Interpretados
+
+
+def control_autoclave():
+    print("\n=== CONTROL DE TEMPERATURA EN AUTOCLAVE ===")
+
+    sistema_activo = True
+    lecturas = 0
+    max_lecturas = 10
+
+    while sistema_activo and lecturas < max_lecturas:
+
+        print(f"\nLectura {lecturas + 1} de {max_lecturas}")
+
+        try:
+            temperatura = float(
+                input("Ingrese la temperatura del autoclave (°C): ")
+            )
+
+        except ValueError:
+            print("Error: ingrese un valor numérico válido.")
+            continue
+
+        if temperatura > 130:
+            print(
+                "ALERTA CRÍTICA: Accionar la parada "
+                "de emergencia del equipo."
+            )
+            sistema_activo = False
+
+        elif temperatura < 115:
+            print("Estado: Calentando autoclave.")
+
+        elif 115 <= temperatura <= 121:
+            print("Estado: Esterilización óptima.")
+
+        else:
+            print("Estado: Enfriamiento activo.")
+
+        lecturas += 1
+
+    print("\nSistema de control finalizado.")
+
+
+def sistema_bombeo():
+    print("\n=== SISTEMA DE BOMBEO HIDROELÉCTRICO ===")
+
+    nivel = 10
+    monitoreo = True
+    ciclos = 0
+    limite_ciclos = 20
+
+    while monitoreo and ciclos < limite_ciclos:
+
+        if nivel == 0 or nivel == 100:
+            print("ERROR: Falla de lectura del sensor.")
+            monitoreo = False
+
+        elif nivel < 15:
+            print("Control: Bomba encendida - Nivel bajo.")
+            nivel += 5
+
+        elif 15 <= nivel <= 85:
+            print("Control: Operación hidráulica normal.")
+            nivel += 2
+
+        else:
+            print("Control: Bomba apagada - Tanque lleno.")
+            nivel -= 4
+
+        ciclos += 1
+
+    print(f"Nivel final: {nivel}")
+    print(f"Ciclos ejecutados: {ciclos}")
+
+
+def gestion_baterias():
+    print("\n=== GESTIÓN DE VOLTAJE EN BANCO DE BATERÍAS ===")
+
+    chequeo_baterias = True
+    voltios = 24.0
+    muestra = 0
+    max_muestras = 20
+
+    while chequeo_baterias and muestra < max_muestras:
+
+        muestra += 1
+
+        print(f"Muestra {muestra}: {voltios:.1f} V")
+
+        if voltios > 30:
+            print(
+                "PELIGRO: Sobretensión extrema. "
+                "Circuito abierto."
+            )
+            chequeo_baterias = False
+
+        elif voltios > 27.5:
+            print(
+                "Protección: Banco saturado. "
+                "Disipador térmico activado."
+            )
+            voltios -= 1.5
+
+        elif voltios >= 21:
+            print("Sistema operativo en flotación segura.")
+            voltios += 0.2
+
+        else:
+            print(
+                "Protección: Corte de carga "
+                "por baja tensión."
+            )
+            voltios += 1.0
+
+    if muestra >= max_muestras and chequeo_baterias:
+        print("Fin del monitoreo: Límite de muestras alcanzado.")
+
+
+def menu_principal():
+
+    while True:
+
+        print("\n" + "=" * 50)
+        print("SISTEMA INTEGRADO DE MONITOREO INDUSTRIAL")
+        print("=" * 50)
+        print("1. Control de temperatura en autoclave")
+        print("2. Sistema de bombeo hidroeléctrico")
+        print("3. Gestión de voltaje en baterías")
+        print("4. Salir")
+
+        opcion = input("\nSeleccione una opción: ")
+
+        if opcion == "1":
+            control_autoclave()
+
+        elif opcion == "2":
+            sistema_bombeo()
+
+        elif opcion == "3":
+            gestion_baterias()
+
+        elif opcion == "4":
+            print("Programa finalizado.")
+            break
+
+        else:
+            print("Opción no válida.")
+
+
+menu_principal()
