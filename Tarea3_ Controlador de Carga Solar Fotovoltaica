@@ -1,0 +1,103 @@
+
+# ESCENARIO 5: CONTROLADOR DE CARGA SOLAR FOTOVOLTAICA
+# Autora: Dahiana Aguirre Mendoza
+
+# Paso 1: Diccionario de registros
+
+solar_foto = {
+    "0x10": {
+        "hardware_source": "PV_ARRAY",
+        "max_safe_value": 150.0,
+        "system_flag": True
+    },
+    "0x11": {
+        "hardware_source": "BATTERY",
+        "max_safe_value": 60.0,
+        "system_flag": True
+    },
+    "0x15": {
+        "hardware_source": "LOAD_RELAY",
+        "max_safe_value": 20.0,
+        "system_flag": False
+    }
+}
+
+
+# Paso 2: Consultar registros
+
+def consultar_registro(busqueda):
+    registro = solar_foto.get(busqueda)
+
+    if registro is None:
+        print(f"\nError: registro {busqueda} no encontrado.")
+        print("Registros disponibles:", list(solar_foto.keys()))
+        return False
+
+    print(f"\nRegistro encontrado: {busqueda}")
+    print(f"{'Origen del dato:':<22} {registro['hardware_source']}")
+    print(f"{'Limite seguro:':<22} {registro['max_safe_value']}")
+    print(f"{'Bandera del sistema:':<22} {registro['system_flag']}")
+
+    return True
+
+
+# Paso 3: Mostrar registros disponibles
+
+def mostrar_registros():
+    print("\nRegistros disponibles:")
+
+    for busqueda, registro in solar_foto.items():
+        print(f" - {busqueda:<12}: {registro['hardware_source']}")
+
+    print("=" * 50)
+
+
+# Paso 4: Funcion principal
+
+def main():
+    print("=" * 50)
+    print("Controlador de Carga Solar Fotovoltaica")
+    print("Autora: Dahiana Aguirre Mendoza")
+    print("=" * 50)
+
+    mostrar_registros()
+
+    max_iteraciones = 5
+    contador = 0
+
+    print(f"\nTienes maximo {max_iteraciones} intentos.")
+    print("Escribe 'salir' para terminar.")
+
+    while contador < max_iteraciones:
+        busqueda = input(
+            f"\nConsulta {contador + 1}/{max_iteraciones}: "
+            "Ingresa un registro (ejemplo: 0x10): "
+        ).strip().lower()
+
+        if busqueda == "salir":
+            print("Saliendo del programa...")
+            break
+
+        contador += 1
+
+        if not busqueda:
+            print("Entrada vacia. Intenta con un registro valido.")
+            continue
+
+        consultar_registro(busqueda)
+
+    if contador >= max_iteraciones:
+        print("\nSe alcanzo el maximo de intentos.")
+
+    print("Gracias por usar el Controlador de Carga Solar.")
+    print("Hasta luego, Dahiana Aguirre.")
+
+
+# Ejecutar el programa
+
+if __name__ == "__main__":
+    main()
+
+
+
+
